@@ -99,6 +99,9 @@
 /* Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V4 · weakest: S, sections still stack as bands; the counter figure in booking and the pinned horizontal services carry the variety */
 /* Hallmark · waive 24b · existing page spacing scale kept from the approved build · retuning every gap would reflow the pinned services and pendulum stage the user signed off */
 /* Hallmark · dismissed 58 · word count includes FAQ answers and service descriptions the user approved for SEO · each screen still carries one idea */
+/* Hallmark · waive 29 · liquid-glass pill and dashboard named in the user's Neuralyn prompt · glass carries the dashboard preview over the film while the rest of the page stays solid wine-dark */
+/* Hallmark · waive 37 · Oswald display, DM Sans body, IBM Plex Mono figures, Instrument Serif accent word · four families each hold one job in the Litho and Neuralyn language the user supplied */
+/* Display heads are condensed Oswald uppercase, the Litho signature; labels, nav and meta stay sentence case in the body face. */
 /* Hallmark · dismissed 70 · "Found. Trusted. Booked." is the brand slogan, not a form success message · the form hands off to WhatsApp and says so */
   :root{
     --bg:#080304; --bg-grey:#080304; --bg-dark:#080304; --bg-dark2:#0a0608;
@@ -518,11 +521,12 @@
      Condensed Oswald giant stacked type, mix-blend header, menu overlay, craft rows,
      guild grid, marquee, giant footer wordmark. Ground stays wine-dark black, wine aura,
      pendulum reveal, horizontal services, hairline counter. No icons. */
-  :root{--display:"Oswald","Arial Narrow",sans-serif;--cream:#f4ece2;--bronze:#c47a52}
-  h2.big,.caption h2,.finale h2,.wheel-word,.pend-word,.hs-card h3,.step h3,.who-card h3{
+  :root{--display:"Oswald","Arial Narrow",sans-serif;--serif:"Instrument Serif",Georgia,serif;--cream:#f4ece2;--bronze:#c47a52;
+    --canopy-wine:#8e2438;--canopy-rose:#d96a7c;--canopy-lilac:#b18fc4;--canopy-peach:#e8a37c;--canopy-plum:#5c2a44;--canopy-cream:#f4ece2}
+  h2.big,.finale h2,.wheel-word,.pend-word,.hs-card h3,.step h3,.who-card h3{
     font-family:var(--display);text-transform:uppercase;font-weight:500;letter-spacing:.01em}
   h2.big{font-size:clamp(46px,6.4vw,88px);line-height:.98}
-  .caption h2{font-size:clamp(52px,7.6vw,104px);line-height:.96}
+  .caption h2{font-family:var(--display);text-transform:uppercase;font-weight:500;letter-spacing:.01em;font-size:clamp(52px,7.6vw,104px);line-height:.96}
   .finale h2{font-size:clamp(56px,9vw,128px);line-height:.95}
   .hs-card h3{font-size:clamp(30px,3.4vw,42px);line-height:1.02}
   .step h3,.who-card h3{font-size:30px}
@@ -547,10 +551,10 @@
     clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease);visibility:hidden}
   #menu-overlay.open{clip-path:inset(0 0 0 0);visibility:visible}
   #menu-overlay nav{display:flex;flex-direction:column;gap:6px}
-  #menu-overlay nav a{font-family:var(--display);text-transform:uppercase;font-weight:600;
-    font-size:clamp(52px,10vw,120px);line-height:1;color:var(--cream);display:flex;gap:22px;align-items:baseline}
-  #menu-overlay nav a small{font-family:var(--mono);font-size:14px;color:var(--accent);letter-spacing:.08em}
-  #menu-overlay nav a:hover{color:var(--wine-word);text-decoration:none}
+  .overlay-word{font-family:var(--display);text-transform:uppercase;font-weight:600;
+    font-size:clamp(52px,10vw,120px);line-height:1;color:var(--cream);display:flex;gap:20px;align-items:baseline}
+  .overlay-word small{font-family:var(--font);font-size:14px;color:var(--accent);text-transform:none}
+  .overlay-word:hover{color:var(--wine-word);text-decoration:none}
   #menu-close{position:absolute;top:22px;right:var(--pad);background:transparent;
     border:1px solid var(--wash-32);color:var(--cream);font:inherit;font-size:15px;
     padding:10px 20px;border-radius:999px;cursor:pointer;min-height:44px}
@@ -558,11 +562,14 @@
   .menu-foot a{color:var(--ink2)}
   @media(prefers-reduced-motion:reduce){#menu-overlay{transition:none}}
   /* custom cursor ring */
-  #cursor{position:fixed;left:0;top:0;width:36px;height:36px;border:1.5px solid var(--cream);
-    border-radius:50%;pointer-events:none;z-index:250;mix-blend-mode:difference;
-    transform:translate(-50%,-50%);transition:width .25s var(--ease),height .25s var(--ease),opacity .3s;opacity:0}
-  #cursor.on{opacity:1}
-  #cursor.big{width:72px;height:72px}
+  #cursor{position:fixed;left:0;top:0;width:36px;height:36px;
+    pointer-events:none;z-index:250;mix-blend-mode:difference;
+    transform:translate(-50%,-50%);transition:opacity .3s}
+  #cursor::after{content:"";position:absolute;inset:0;border:1.5px solid var(--cream);
+    border-radius:50%;transition:transform .25s var(--ease)}
+  html.js #cursor{opacity:0}
+  html.js #cursor.on{opacity:1}
+  #cursor.big::after{transform:scale(2)}
   @media(pointer:coarse){#cursor{display:none}}
   /* marquee */
   .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
@@ -571,6 +578,7 @@
     font-size:clamp(34px,4.6vw,58px);line-height:1;color:transparent;-webkit-text-stroke:1px var(--wash-32)}
   .marquee span.fill{color:var(--wine-word);-webkit-text-stroke:0}
   @keyframes mq{to{transform:translateX(-50%)}}
+  .marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
   @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
   /* craft rows */
   .craft{padding:clamp(90px,14vh,160px) 0}
@@ -591,9 +599,9 @@
   .craft-row .tag{font-size:14px;color:var(--ink2);text-align:right;flex:none;max-width:180px}
   .craft-preview{position:sticky;top:110px;border:1px solid var(--line);border-radius:16px;
     padding:34px;background:var(--card);min-height:300px;display:flex;flex-direction:column}
-  .craft-preview .n{font-family:var(--mono);font-size:14px;color:var(--accent)}
+  .craft-preview .n{position:absolute;top:32px;right:32px;font-family:var(--mono);font-size:14px;color:var(--accent)}
   .craft-preview h3{font-family:var(--display);text-transform:uppercase;font-weight:500;
-    font-size:40px;line-height:1.02;margin:18px 0 14px}
+    font-size:40px;line-height:1.02;margin:0 48px 14px 0}
   .craft-preview p{font-size:17px;line-height:1.6;color:var(--ink2)}
   .craft-preview .tag{margin-top:auto;padding-top:28px;color:var(--accent);font-size:15px}
   @media(max-width:920px){.craft-grid{grid-template-columns:minmax(0,1fr)}
@@ -609,6 +617,7 @@
   .guild-cell .role{font-family:var(--mono);font-size:13px;color:var(--accent)}
   .guild-cell h3{font-family:var(--display);text-transform:uppercase;font-weight:500;font-size:32px;line-height:1.02}
   .guild-cell p{font-size:15.5px;line-height:1.55;color:var(--ink2);margin-top:auto}
+  .guild-cell .role{margin-top:-4px}
   .guild-cell.founder{background:linear-gradient(165deg,var(--card-wine),var(--card-dark-end))}
   .guild-cell.founder h3{font-size:44px}
   @media(max-width:1020px){.guild-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -628,18 +637,18 @@
     margin-bottom:28px}
   .glass-pill::before{content:"";position:absolute;inset:0;border-radius:999px;padding:1px;
     background:linear-gradient(120deg,var(--wash-32),var(--wine-line-70),var(--wash-08));
-    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask:linear-gradient(var(--mask) 0 0) content-box,linear-gradient(var(--mask) 0 0);
     -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
   .glass-pill .badge{background:var(--wine);color:var(--paper);font-size:12.5px;font-weight:600;
     padding:3px 10px;border-radius:999px}
-  .morph-line .wine{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+  .morph-line .wine{font-family:var(--serif);font-style:italic;font-weight:400;
     text-transform:none;letter-spacing:0;font-size:1.06em}
   .dash-glass{position:absolute;right:var(--pad);top:110px;width:min(340px,80vw);z-index:3;
     border-radius:18px;padding:22px;color:var(--cream);
     background:var(--card-float);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
     border:1px solid var(--wash-20);mix-blend-mode:normal}
   .dash-glass .dg-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
-  .dash-glass .dg-title{font-family:var(--display);text-transform:uppercase;font-size:20px;letter-spacing:.04em}
+  .dash-glass .dg-title{font-family:var(--font);font-size:17px;font-weight:600}
   .dash-glass .dg-live{font-family:var(--mono);font-size:12px;color:var(--accent)}
   .dash-glass ul{list-style:none}
   .dash-glass li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
@@ -650,6 +659,22 @@
   @media(max-width:860px){.dash-glass{display:none}}
   .manifesto .w{opacity:.18}
   @media(prefers-reduced-motion:reduce){.manifesto .w{opacity:1}}
+
+  /* Lilac arbor canopy: point-cloud arch over the hero, open dark centre.
+     The pendulum orb stirs it: points near the orb brighten and part,
+     petals take the swing's gust, the serif word glows as the orb nears. */
+  #canopy{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .hero-copy h1.morph,.hero-copy .hero-sub,.hero-copy .ftb{text-shadow:0 2px 28px var(--shade-88)}
+  .morph-line .wine{transition:text-shadow .18s linear}
+  /* footer signature: a small pendulum over the giant wordmark */
+  .foot-word{position:relative}
+  .foot-swing{position:absolute;left:50%;top:0;width:0;height:64px;display:block;
+    transform-origin:50% 0;animation:foot-swing 3.6s ease-in-out infinite alternate}
+  .foot-swing::before{content:"";position:absolute;left:0;top:0;width:1px;height:52px;background:var(--wash-32)}
+  .foot-swing i{position:absolute;left:-6px;top:52px;width:12px;height:12px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,var(--wine-word),var(--wine) 60%,var(--wine-deep))}
+  @keyframes foot-swing{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+  @media(prefers-reduced-motion:reduce){.foot-swing{animation:none;transform:rotate(-12deg)}}
 </style>
 <noscript><style>.manifesto .w{opacity:1}.caption{position:relative;opacity:1}#consent{display:none}</style></noscript>
 </head>
@@ -696,10 +721,10 @@
 <div id="menu-overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <button id="menu-close">Close</button>
   <nav aria-label="Menu">
-    <a href="#top"><small>01</small>Home</a>
-    <a href="#craft"><small>02</small>Services</a>
-    <a href="#services"><small>03</small>Systems</a>
-    <a href="#book"><small>04</small>Book</a>
+    <a class="overlay-word" href="#top"><small>01</small>Home</a>
+    <a class="overlay-word" href="#craft"><small>02</small>Services</a>
+    <a class="overlay-word" href="#services"><small>03</small>Systems</a>
+    <a class="overlay-word" href="#book"><small>04</small>Book</a>
   </nav>
   <div class="menu-foot"><span>Found. Trusted. Booked.</span>
     <a href="https://www.instagram.com/inimitable.tech/" target="_blank" rel="noopener">Instagram @inimitable.tech</a>
@@ -709,6 +734,7 @@
 
   <!-- HERO -->
   <section class="hero" aria-label="Inimitable Tech — websites and Business OS for local businesses">
+    <canvas id="canopy" aria-hidden="true"></canvas>
     <div class="hero-grid wrap hero-inner">
       <div class="hero-copy">
         <p class="glass-pill" data-hero-fade><span class="badge">Free audit</span> Replies on WhatsApp, no sales call pressure</p>
@@ -720,7 +746,7 @@
         <p class="ftb" data-hero-fade><span>Found.</span><i></i><span>Trusted.</span><i></i><span>Booked.</span></p>
         <p class="hero-sub" data-hero-fade>We build websites and booking systems for clinics, salons and gyms, so customers find you on Google and book on WhatsApp without calling.</p>
         <div class="hero-ctas" data-hero-fade>
-          <a class="btn" href="https://wa.me/919225318257?text=Hi%20Inimitable%20Tech%2C%20I%20want%20a%20free%20audit%20for%20my%20business." target="_blank" rel="noopener" data-event="Lead">Book free audit</a>
+          <a class="btn" id="hero-cta" href="https://wa.me/919225318257?text=Hi%20Inimitable%20Tech%2C%20I%20want%20a%20free%20audit%20for%20my%20business." target="_blank" rel="noopener" data-event="Lead">Book free audit</a>
           <a class="link-arrow" href="#how">See how it works</a>
         </div>
       </div>
@@ -767,7 +793,7 @@
 <button class="craft-row" data-n="08" data-name="Owner Dashboard" data-tag="Your day at a glance" data-desc="Bookings, leads and reviews on one screen. Open it with your morning chai and check the day in a minute."><span class="n">08</span><span class="name">Owner Dashboard</span><span class="tag">Your day at a glance</span></button>
 </div>
         <aside class="craft-preview" aria-live="polite">
-          <span class="n" id="cp-n">01</span><h3 id="cp-name">Websites</h3>
+          <h3 id="cp-name">Websites</h3><span class="n" id="cp-n">01</span>
           <p id="cp-desc">A fast website with your services and a WhatsApp booking button on every page, set up so Google can find and rank it.</p><span class="tag" id="cp-tag">Website and SEO</span>
         </aside>
       </div>
@@ -908,14 +934,14 @@
         <h2 class="big">One founder.<br />Seven systems.</h2>
         <p class="lede">No account managers, no hand-offs. Sahil builds it, and the systems run the daily work.</p>
       </div>
-      <div class="guild-grid"><article class="guild-cell founder" data-reveal><span class="role">Founder</span><h3>Sahil Kanojiya</h3><p>Builds every system himself and answers on WhatsApp. One person accountable, start to finish.</p></article>
-<article class="guild-cell " data-reveal><span class="role">Reception · 02</span><h3>AI WhatsApp Receptionist</h3><p>Replies to enquiries in seconds, answers common questions and confirms the slot. You can read every conversation.</p></article>
-<article class="guild-cell " data-reveal><span class="role">Appointments · 03</span><h3>Clinic OS</h3><p>Appointment booking, a reminder before the visit and a follow-up after it. Fewer empty slots, less phone time at the front desk.</p></article>
-<article class="guild-cell " data-reveal><span class="role">Bookings · 04</span><h3>Salon / Gym OS</h3><p>Bookings, membership renewals and win-back messages, sent on schedule instead of from memory.</p></article>
-<article class="guild-cell " data-reveal><span class="role">Reputation · 05</span><h3>Review Engine</h3><p>After a visit, happy customers get a link to review you on Google. Unhappy ones message you first, while you can still fix it.</p></article>
-<article class="guild-cell " data-reveal><span class="role">Enquiries · 06</span><h3>Lead Engine</h3><p>Every enquiry from your website, Instagram and WhatsApp in one list, with follow-ups sent on schedule.</p></article>
-<article class="guild-cell " data-reveal><span class="role">Content · 07</span><h3>AI Content System</h3><p>A monthly plan of reels and posts around your services and offers, ready for you to approve and post.</p></article>
-<article class="guild-cell " data-reveal><span class="role">Numbers · 08</span><h3>Owner Dashboard</h3><p>Bookings, leads and reviews on one screen. Open it with your morning chai and check the day in a minute.</p></article>
+      <div class="guild-grid"><article class="guild-cell founder" data-reveal><h3>Sahil Kanojiya</h3><span class="role">Founder</span><p>Builds every system himself and answers on WhatsApp. One person accountable, start to finish.</p></article>
+<article class="guild-cell " data-reveal><h3>AI WhatsApp Receptionist</h3><span class="role">Reception · 02</span><p>Replies to enquiries in seconds, answers common questions and confirms the slot. You can read every conversation.</p></article>
+<article class="guild-cell " data-reveal><h3>Clinic OS</h3><span class="role">Appointments · 03</span><p>Appointment booking, a reminder before the visit and a follow-up after it. Fewer empty slots, less phone time at the front desk.</p></article>
+<article class="guild-cell " data-reveal><h3>Salon / Gym OS</h3><span class="role">Bookings · 04</span><p>Bookings, membership renewals and win-back messages, sent on schedule instead of from memory.</p></article>
+<article class="guild-cell " data-reveal><h3>Review Engine</h3><span class="role">Reputation · 05</span><p>After a visit, happy customers get a link to review you on Google. Unhappy ones message you first, while you can still fix it.</p></article>
+<article class="guild-cell " data-reveal><h3>Lead Engine</h3><span class="role">Enquiries · 06</span><p>Every enquiry from your website, Instagram and WhatsApp in one list, with follow-ups sent on schedule.</p></article>
+<article class="guild-cell " data-reveal><h3>AI Content System</h3><span class="role">Content · 07</span><p>A monthly plan of reels and posts around your services and offers, ready for you to approve and post.</p></article>
+<article class="guild-cell " data-reveal><h3>Owner Dashboard</h3><span class="role">Numbers · 08</span><p>Bookings, leads and reviews on one screen. Open it with your morning chai and check the day in a minute.</p></article>
 </div>
     </div>
   </section>
@@ -1119,7 +1145,7 @@
         <a href="https://wa.me/919225318257" target="_blank" rel="noopener" data-event="Contact">WhatsApp +91 92253 18257</a>
       </div>
     </div>
-    <div class="foot-word" aria-hidden="true">Inimit<b>a</b>ble</div>
+    <div class="foot-word" aria-hidden="true"><span class="foot-swing"><i></i></span>Inimit<b>a</b>ble</div>
     <div class="foot-legal">
       <span>© 2026 Inimitable Tech</span>
       <span>Found. Trusted. Booked.</span>
@@ -1773,5 +1799,185 @@
     scrollTrigger:{trigger:".story",start:"top 70%",end:"top 10%",scrub:.5}});
 })();
 </script>
+<script>
+/* Lilac arbor canopy, adapted to Inimitable: a canvas point-cloud arching
+   over the top and sides of the hero with an open dark centre behind the
+   headline. Wine, rose, lilac and peach points, no green. Falling petals,
+   cursor push and brighten, gentle camera drift. Signature: the pendulum
+   orb stirs the arbor as it swings, petals take its gust and the serif
+   headline word glows as the orb swings toward it. Hovering or focusing
+   the primary CTA disperses the canopy into glowing particles that
+   reassemble on leave. Points and DPR are capped on mobile; reduced
+   motion gets one static canopy frame and no petals. */
+(function(){
+  "use strict";
+  var canvas = document.getElementById("canopy");
+  var hero = document.querySelector(".hero");
+  if (!canvas || !hero) return;
+  var ctx = canvas.getContext("2d");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cs = getComputedStyle(document.documentElement);
+  var palette = ["--canopy-wine","--canopy-rose","--canopy-lilac","--canopy-peach","--canopy-plum","--canopy-rose","--canopy-lilac"]
+    .map(function(v){ return cs.getPropertyValue(v).trim(); });
+  var cream = cs.getPropertyValue("--canopy-cream").trim();
+  var W = 0, H = 0, points = [], petals = [];
+  var mouse = { x: -9999, y: -9999 };
+  var disperse = 0, disperseGoal = 0;
+  var visible = true, raf = 0, t0 = performance.now();
+  var orbPrevX = null, gust = 0;
+  var cta = document.getElementById("hero-cta");
+  var serifWord = document.getElementById("morph-b");
+  var orbEl = document.querySelector(".pend-arm .orb");
+
+  function build(){
+    var rect = hero.getBoundingClientRect();
+    W = Math.max(320, rect.width); H = Math.max(480, rect.height);
+    var mobile = W < 760 || window.matchMedia("(pointer: coarse)").matches;
+    var dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.5);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cap = mobile ? 420 : 900;
+    points = [];
+    var strands = mobile ? 46 : 84;
+    for (var i = 0; i < strands && points.length < cap; i++){
+      var u = (i / (strands - 1)) * 2 - 1;
+      var sx = (u * 0.5 + 0.5) * W + (Math.random() - 0.5) * 26;
+      var hang = H * (0.055 + 0.50 * Math.pow(Math.abs(u), 2.4)) * (0.6 + Math.random() * 0.65);
+      if (Math.abs(u) > 0.86) hang = H * (0.55 + Math.random() * 0.3);
+      var n = Math.max(3, Math.round(hang / 17));
+      for (var j = 0; j < n && points.length < cap; j++){
+        var f = j / n;
+        var spread = 3 + f * 15;
+        points.push({
+          x: sx + (Math.random() - 0.5) * spread,
+          y: -10 + f * hang + (Math.random() - 0.5) * 8,
+          r: (0.8 + Math.random() * 2.1) * (1.15 - f * 0.55),
+          c: palette[(Math.random() * palette.length) | 0],
+          a: (0.30 + Math.random() * 0.52) * (1 - f * 0.30),
+          ph: Math.random() * Math.PI * 2,
+          ox: 0, oy: 0
+        });
+      }
+    }
+    petals = [];
+    if (!reduced){
+      var pn = mobile ? 12 : 26;
+      for (var k = 0; k < pn; k++) petals.push(newPetal(true));
+    }
+  }
+  function newPetal(anywhere){
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H * 0.8 : -16,
+      vx: 0, vy: 14 + Math.random() * 22,
+      s: 2.4 + Math.random() * 2.8,
+      rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 1.6,
+      ph: Math.random() * Math.PI * 2,
+      c: palette[(Math.random() * 4) | 0],
+      a: 0.28 + Math.random() * 0.38
+    };
+  }
+  function orbPos(){
+    if (!orbEl) return null;
+    var o = orbEl.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    return { x: o.left - h.left + o.width / 2, y: o.top - h.top + o.height / 2 };
+  }
+  function draw(now){
+    var t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    var driftX = reduced ? 0 : Math.sin(t * 0.16) * 9;
+    var driftY = reduced ? 0 : Math.cos(t * 0.11) * 6;
+    disperse += (disperseGoal - disperse) * 0.055;
+    var orb = orbPos();
+    if (orb && orbPrevX !== null && !reduced){
+      var ov = orb.x - orbPrevX;
+      gust += (Math.max(-1, Math.min(1, ov / 9)) - gust) * 0.08;
+    }
+    if (orb) orbPrevX = orb.x;
+    if (serifWord && orb && !reduced){
+      var near = Math.max(0, 1 - Math.abs(orb.x - W * 0.30) / (W * 0.42));
+      serifWord.style.textShadow = near > 0.04
+        ? "0 0 " + Math.round(10 + near * 30) + "px var(--wine-line-70)" : "";
+    }
+    for (var i = 0; i < points.length; i++){
+      var p = points[i];
+      var sway = reduced ? 0 : Math.sin(t * 0.7 + p.ph) * 3.2;
+      var dx = p.x + driftX + sway - W / 2, dy = p.y + driftY - H * 0.34;
+      var dist = Math.hypot(dx, dy) || 1;
+      var tx = (dx / dist) * disperse * 130, ty = (dy / dist) * disperse * 90 - disperse * 26;
+      var glow = 0;
+      var mdx = p.x - mouse.x, mdy = p.y - mouse.y, md = Math.hypot(mdx, mdy);
+      if (md < 150){ var mf = 1 - md / 150; tx += (mdx / (md || 1)) * mf * 34; ty += (mdy / (md || 1)) * mf * 34; glow = Math.max(glow, mf); }
+      if (orb){
+        var odx = p.x - orb.x, ody = p.y - orb.y, od = Math.hypot(odx, ody);
+        if (od < 190){ var of = 1 - od / 190; tx += (odx / (od || 1)) * of * 26; ty += (ody / (od || 1)) * of * 20; glow = Math.max(glow, of * 0.9); }
+      }
+      p.ox += (tx - p.ox) * 0.09; p.oy += (ty - p.oy) * 0.09;
+      ctx.globalAlpha = Math.min(1, p.a * (0.72 + glow * 0.9 + disperse * 0.55));
+      ctx.fillStyle = glow > 0.55 || disperse > 0.6 ? cream : p.c;
+      ctx.beginPath();
+      ctx.arc(p.x + driftX + sway + p.ox, p.y + driftY + p.oy,
+              p.r * (1 + glow * 0.9 + disperse * 0.8), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (!reduced){
+      var dt = 1 / 60;
+      for (var k = 0; k < petals.length; k++){
+        var q = petals[k];
+        q.vx += (gust * 46 + Math.sin(t * 1.3 + q.ph) * 12 - q.vx) * 0.02;
+        q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.vr * dt;
+        if (q.y > H + 20 || q.x < -30 || q.x > W + 30) petals[k] = q = newPetal(false);
+        ctx.save();
+        ctx.translate(q.x + driftX * 0.5, q.y);
+        ctx.rotate(q.rot);
+        ctx.globalAlpha = q.a;
+        ctx.fillStyle = q.c;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, q.s, q.s * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+  function frame(now){
+    raf = 0;
+    if (!visible || document.hidden) return;
+    draw(now);
+    raf = requestAnimationFrame(frame);
+  }
+  function wake(){ if (!raf && !reduced && visible) raf = requestAnimationFrame(frame); }
+  build();
+  if (reduced){ draw(t0); }
+  else wake();
+  var resizeTimer = 0;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){ build(); if (reduced) draw(t0); else wake(); }, 160);
+  });
+  hero.addEventListener("pointermove", function(e){
+    var h = hero.getBoundingClientRect();
+    mouse.x = e.clientX - h.left; mouse.y = e.clientY - h.top; wake();
+  }, { passive: true });
+  hero.addEventListener("pointerleave", function(){ mouse.x = -9999; mouse.y = -9999; });
+  if (cta){
+    var on = function(){ disperseGoal = 1; wake(); };
+    var off = function(){ disperseGoal = 0; wake(); };
+    cta.addEventListener("pointerenter", on);
+    cta.addEventListener("pointerleave", off);
+    cta.addEventListener("focus", on);
+    cta.addEventListener("blur", off);
+  }
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(en){
+      visible = en[0].isIntersecting;
+      if (visible) wake();
+    }, { threshold: 0.04 }).observe(hero);
+  }
+  document.addEventListener("visibilitychange", wake);
+})();
+</script>
+
 </body>
 </html>
