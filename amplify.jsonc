@@ -1,0 +1,6 @@
+{
+  "name": "inimitable-tech",
+  "deploy": {
+    "output_directory": "."
+  }
+}
