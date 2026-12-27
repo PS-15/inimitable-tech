@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#080304" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Instrument+Serif:ital@1&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
 <!-- Design passes: Hallmark (MIT, Nutlope) floor audit; Hairline (MIT, lucasmarkes) counter figure.
      unslop by Damir Sokolovsky (@heydamir), CC BY 4.0
@@ -513,6 +513,143 @@
   .hl-fig figcaption{display:flex;justify-content:space-between;gap:20px;margin-top:8px;
     font-size:14px;line-height:1.5;color:var(--ink2)}
   .hl-fig .hl-read{font-family:var(--mono);font-size:13px;color:var(--accent);flex:none}
+
+  /* ============ FRESH BUILD: Litho "Build With Light" language x Inimitable locks ============
+     Condensed Oswald giant stacked type, mix-blend header, menu overlay, craft rows,
+     guild grid, marquee, giant footer wordmark. Ground stays wine-dark black, wine aura,
+     pendulum reveal, horizontal services, hairline counter. No icons. */
+  :root{--display:"Oswald","Arial Narrow",sans-serif;--cream:#f4ece2;--bronze:#c47a52}
+  h2.big,.caption h2,.finale h2,.wheel-word,.pend-word,.hs-card h3,.step h3,.who-card h3{
+    font-family:var(--display);text-transform:uppercase;font-weight:500;letter-spacing:.01em}
+  h2.big{font-size:clamp(46px,6.4vw,88px);line-height:.98}
+  .caption h2{font-size:clamp(52px,7.6vw,104px);line-height:.96}
+  .finale h2{font-size:clamp(56px,9vw,128px);line-height:.95}
+  .hs-card h3{font-size:clamp(30px,3.4vw,42px);line-height:1.02}
+  .step h3,.who-card h3{font-size:30px}
+  .manifesto p{font-family:var(--display);text-transform:uppercase;font-weight:500;
+    font-size:clamp(34px,5.2vw,68px);line-height:1.05;letter-spacing:.01em}
+  .hero{padding:104px 0 56px}
+  h1.morph{font-family:var(--display);text-transform:uppercase;font-weight:600;
+    font-size:clamp(56px,6.6vw,104px);white-space:nowrap;line-height:.94;letter-spacing:.005em}
+  .pend-word{font-size:clamp(120px,13vw,200px);line-height:.92}
+  .pend-stage{height:min(70vh,580px);min-height:480px}
+  @media(max-width:920px){h1.morph{font-size:clamp(54px,14.5vw,92px)}.pend-stage{height:380px;min-height:0}}
+  /* mix-blend header + menu */
+  header{background:transparent;mix-blend-mode:difference}
+  header.scrolled{box-shadow:none}
+  .brand{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:19px}
+  .menu-btn{background:transparent;border:1px solid var(--wash-32);color:var(--cream);
+    font:inherit;font-size:14px;font-weight:500;padding:8px 18px;border-radius:999px;cursor:pointer;min-height:38px}
+  .menu-btn:hover{border-color:var(--cream)}
+  .nav-right{display:flex;gap:12px;align-items:center}
+  #menu-overlay{position:fixed;inset:0;z-index:200;background:var(--bg-dark2);
+    display:flex;flex-direction:column;justify-content:center;padding:96px var(--pad) 48px;
+    clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease);visibility:hidden}
+  #menu-overlay.open{clip-path:inset(0 0 0 0);visibility:visible}
+  #menu-overlay nav{display:flex;flex-direction:column;gap:6px}
+  #menu-overlay nav a{font-family:var(--display);text-transform:uppercase;font-weight:600;
+    font-size:clamp(52px,10vw,120px);line-height:1;color:var(--cream);display:flex;gap:22px;align-items:baseline}
+  #menu-overlay nav a small{font-family:var(--mono);font-size:14px;color:var(--accent);letter-spacing:.08em}
+  #menu-overlay nav a:hover{color:var(--wine-word);text-decoration:none}
+  #menu-close{position:absolute;top:22px;right:var(--pad);background:transparent;
+    border:1px solid var(--wash-32);color:var(--cream);font:inherit;font-size:15px;
+    padding:10px 20px;border-radius:999px;cursor:pointer;min-height:44px}
+  .menu-foot{margin-top:48px;color:var(--ink2);font-size:15px;display:flex;flex-wrap:wrap;gap:12px 36px}
+  .menu-foot a{color:var(--ink2)}
+  @media(prefers-reduced-motion:reduce){#menu-overlay{transition:none}}
+  /* custom cursor ring */
+  #cursor{position:fixed;left:0;top:0;width:36px;height:36px;border:1.5px solid var(--cream);
+    border-radius:50%;pointer-events:none;z-index:250;mix-blend-mode:difference;
+    transform:translate(-50%,-50%);transition:width .25s var(--ease),height .25s var(--ease),opacity .3s;opacity:0}
+  #cursor.on{opacity:1}
+  #cursor.big{width:72px;height:72px}
+  @media(pointer:coarse){#cursor{display:none}}
+  /* marquee */
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+  .marquee-track{display:flex;gap:48px;width:max-content;animation:mq 26s linear infinite}
+  .marquee span{font-family:var(--display);text-transform:uppercase;font-weight:600;white-space:nowrap;
+    font-size:clamp(34px,4.6vw,58px);line-height:1;color:transparent;-webkit-text-stroke:1px var(--wash-32)}
+  .marquee span.fill{color:var(--wine-word);-webkit-text-stroke:0}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+  /* craft rows */
+  .craft{padding:clamp(90px,14vh,160px) 0}
+  .craft-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:start}
+  .craft .head{margin-bottom:56px}
+  .craft .lede{margin-top:18px;max-width:560px}
+  .craft-row{position:relative;display:flex;align-items:baseline;gap:24px;width:100%;text-align:left;
+    background:transparent;border:0;border-top:1px solid var(--line);color:var(--ink);
+    padding:26px 14px;cursor:pointer;font:inherit;overflow:hidden;isolation:isolate}
+  .craft-row:last-child{border-bottom:1px solid var(--line)}
+  .craft-row::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(90deg,var(--wine-deep),var(--wine) 55%,transparent);
+    transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+  .craft-row:hover::before,.craft-row:focus-visible::before,.craft-row.active::before{transform:scaleX(1)}
+  .craft-row .n{font-family:var(--mono);font-size:14px;color:var(--accent);flex:none}
+  .craft-row .name{font-family:var(--display);text-transform:uppercase;font-weight:500;
+    font-size:clamp(30px,4.4vw,54px);line-height:1.02;flex:1;min-width:0}
+  .craft-row .tag{font-size:14px;color:var(--ink2);text-align:right;flex:none;max-width:180px}
+  .craft-preview{position:sticky;top:110px;border:1px solid var(--line);border-radius:16px;
+    padding:34px;background:var(--card);min-height:300px;display:flex;flex-direction:column}
+  .craft-preview .n{font-family:var(--mono);font-size:14px;color:var(--accent)}
+  .craft-preview h3{font-family:var(--display);text-transform:uppercase;font-weight:500;
+    font-size:40px;line-height:1.02;margin:18px 0 14px}
+  .craft-preview p{font-size:17px;line-height:1.6;color:var(--ink2)}
+  .craft-preview .tag{margin-top:auto;padding-top:28px;color:var(--accent);font-size:15px}
+  @media(max-width:920px){.craft-grid{grid-template-columns:minmax(0,1fr)}
+    .craft-preview{display:none}.craft-row .tag{display:none}}
+  @media(prefers-reduced-motion:reduce){.craft-row::before{transition:none}}
+  /* guild grid */
+  .guild{padding:clamp(90px,14vh,160px) 0}
+  .guild .head{margin-bottom:56px}
+  .guild .lede{margin-top:18px;max-width:600px}
+  .guild-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line)}
+  .guild-cell{background:var(--bg);padding:32px;min-height:260px;display:flex;flex-direction:column;gap:12px}
+  .guild-cell .role{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  .guild-cell h3{font-family:var(--display);text-transform:uppercase;font-weight:500;font-size:32px;line-height:1.02}
+  .guild-cell p{font-size:15.5px;line-height:1.55;color:var(--ink2);margin-top:auto}
+  .guild-cell.founder{background:linear-gradient(165deg,var(--card-wine),var(--card-dark-end))}
+  .guild-cell.founder h3{font-size:44px}
+  @media(max-width:1020px){.guild-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.guild-grid{grid-template-columns:minmax(0,1fr)}.guild-cell{min-height:0}}
+  /* giant footer wordmark */
+  .foot-word{font-family:var(--display);text-transform:uppercase;font-weight:600;text-align:center;
+    font-size:clamp(56px,12.4vw,190px);line-height:.95;letter-spacing:.01em;color:transparent;
+    -webkit-text-stroke:1px var(--wash-24);padding:70px 0 10px;user-select:none}
+  .foot-word b{color:var(--wine-reveal);-webkit-text-stroke:0;font-weight:600}
+@media(max-width:640px){.nav-cta{display:none}.brand{white-space:nowrap;font-size:16px}.nav{gap:12px}}
+#menu-overlay[hidden]{display:none}
+
+  /* Neuralyn mechanics: liquid-glass pill, serif italic accent, glass dashboard over film */
+  .glass-pill{display:inline-flex;align-items:center;gap:10px;position:relative;
+    padding:8px 18px 8px 10px;border-radius:999px;font-size:14px;color:var(--cream);
+    background:var(--wash-08);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+    margin-bottom:28px}
+  .glass-pill::before{content:"";position:absolute;inset:0;border-radius:999px;padding:1px;
+    background:linear-gradient(120deg,var(--wash-32),var(--wine-line-70),var(--wash-08));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .glass-pill .badge{background:var(--wine);color:var(--paper);font-size:12.5px;font-weight:600;
+    padding:3px 10px;border-radius:999px}
+  .morph-line .wine{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+    text-transform:none;letter-spacing:0;font-size:1.06em}
+  .dash-glass{position:absolute;right:var(--pad);top:110px;width:min(340px,80vw);z-index:3;
+    border-radius:18px;padding:22px;color:var(--cream);
+    background:var(--card-float);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+    border:1px solid var(--wash-20);mix-blend-mode:normal}
+  .dash-glass .dg-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+  .dash-glass .dg-title{font-family:var(--display);text-transform:uppercase;font-size:20px;letter-spacing:.04em}
+  .dash-glass .dg-live{font-family:var(--mono);font-size:12px;color:var(--accent)}
+  .dash-glass ul{list-style:none}
+  .dash-glass li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
+    border-top:1px solid var(--line);font-size:14.5px}
+  .dash-glass li span:last-child{color:var(--ink2);font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+  .story-frame video{mix-blend-mode:luminosity}
+  .story-shade{background:linear-gradient(180deg,var(--shade-50),transparent 38%,var(--bg) 98%)}
+  @media(max-width:860px){.dash-glass{display:none}}
+  .manifesto .w{opacity:.18}
+  @media(prefers-reduced-motion:reduce){.manifesto .w{opacity:1}}
 </style>
 <noscript><style>.manifesto .w{opacity:1}.caption{position:relative;opacity:1}#consent{display:none}</style></noscript>
 </head>
@@ -551,16 +688,30 @@
       <a href="#who">Who it’s for</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="nav-cta" href="#book" data-event="Schedule">Book free audit</a>
+    <div class="nav-right"><a class="nav-cta" href="#book" data-event="Schedule">Book free audit</a><button class="menu-btn" id="menu-open" aria-haspopup="true" aria-expanded="false">Menu</button></div>
   </div>
 </header>
 
+<div id="cursor" aria-hidden="true"></div>
+<div id="menu-overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <button id="menu-close">Close</button>
+  <nav aria-label="Menu">
+    <a href="#top"><small>01</small>Home</a>
+    <a href="#craft"><small>02</small>Services</a>
+    <a href="#services"><small>03</small>Systems</a>
+    <a href="#book"><small>04</small>Book</a>
+  </nav>
+  <div class="menu-foot"><span>Found. Trusted. Booked.</span>
+    <a href="https://www.instagram.com/inimitable.tech/" target="_blank" rel="noopener">Instagram @inimitable.tech</a>
+    <a href="https://wa.me/919225318257" target="_blank" rel="noopener">WhatsApp +91 92253 18257</a></div>
+</div>
 <main id="top">
 
   <!-- HERO -->
   <section class="hero" aria-label="Inimitable Tech — websites and Business OS for local businesses">
     <div class="hero-grid wrap hero-inner">
       <div class="hero-copy">
+        <p class="glass-pill" data-hero-fade><span class="badge">Free audit</span> Replies on WhatsApp, no sales call pressure</p>
         <h1 class="morph">
           <span class="sr-only">Need a website, bookings or SEO? We got you. Found. Trusted. Booked.</span>
           <span class="morph-line" aria-hidden="true"><span id="morph-a">Need</span></span>
@@ -589,7 +740,8 @@
     </div>
   </section>
 
-  <!-- MANIFESTO -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq-track"></div></div>
+<!-- MANIFESTO -->
   <section class="manifesto" aria-label="Why it matters">
     <div class="wrap">
       <p id="manifesto-text">Your customers are already searching. If they cannot find you, trust you and book you quickly, they book someone else.</p>
@@ -597,7 +749,32 @@
   </section>
 
 
-  <!-- KINETIC WORD WHEEL -->
+  <!-- CRAFT LIST: Litho-style rows, hover wine wash + preview -->
+  <section class="craft" id="craft" aria-label="What we build">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <h2 class="big">The craft</h2>
+        <p class="lede">Eight builds, one system. Move across a row to see what each one does for your business.</p>
+      </div>
+      <div class="craft-grid">
+        <div id="craft-rows"><button class="craft-row" data-n="01" data-name="Websites" data-tag="Website and SEO" data-desc="A fast website with your services and a WhatsApp booking button on every page, set up so Google can find and rank it."><span class="n">01</span><span class="name">Websites</span><span class="tag">Website and SEO</span></button>
+<button class="craft-row" data-n="02" data-name="AI WhatsApp Receptionist" data-tag="Replies day and night" data-desc="Replies to enquiries in seconds, answers common questions and confirms the slot. You can read every conversation."><span class="n">02</span><span class="name">AI WhatsApp Receptionist</span><span class="tag">Replies day and night</span></button>
+<button class="craft-row" data-n="03" data-name="Clinic OS" data-tag="For clinics and dentists" data-desc="Appointment booking, a reminder before the visit and a follow-up after it. Fewer empty slots, less phone time at the front desk."><span class="n">03</span><span class="name">Clinic OS</span><span class="tag">For clinics and dentists</span></button>
+<button class="craft-row" data-n="04" data-name="Salon / Gym OS" data-tag="For salons and gyms" data-desc="Bookings, membership renewals and win-back messages, sent on schedule instead of from memory."><span class="n">04</span><span class="name">Salon / Gym OS</span><span class="tag">For salons and gyms</span></button>
+<button class="craft-row" data-n="05" data-name="Review Engine" data-tag="Google reviews" data-desc="After a visit, happy customers get a link to review you on Google. Unhappy ones message you first, while you can still fix it."><span class="n">05</span><span class="name">Review Engine</span><span class="tag">Google reviews</span></button>
+<button class="craft-row" data-n="06" data-name="Lead Engine" data-tag="One list for every enquiry" data-desc="Every enquiry from your website, Instagram and WhatsApp in one list, with follow-ups sent on schedule."><span class="n">06</span><span class="name">Lead Engine</span><span class="tag">One list for every enquiry</span></button>
+<button class="craft-row" data-n="07" data-name="AI Content System" data-tag="Instagram content, planned monthly" data-desc="A monthly plan of reels and posts around your services and offers, ready for you to approve and post."><span class="n">07</span><span class="name">AI Content System</span><span class="tag">Instagram content, planned monthly</span></button>
+<button class="craft-row" data-n="08" data-name="Owner Dashboard" data-tag="Your day at a glance" data-desc="Bookings, leads and reviews on one screen. Open it with your morning chai and check the day in a minute."><span class="n">08</span><span class="name">Owner Dashboard</span><span class="tag">Your day at a glance</span></button>
+</div>
+        <aside class="craft-preview" aria-live="polite">
+          <span class="n" id="cp-n">01</span><h3 id="cp-name">Websites</h3>
+          <p id="cp-desc">A fast website with your services and a WhatsApp booking button on every page, set up so Google can find and rank it.</p><span class="tag" id="cp-tag">Website and SEO</span>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+<!-- KINETIC WORD WHEEL -->
   <section class="wheel" aria-label="What we help you grow">
     <div class="wrap wheel-grid">
       <div>
@@ -690,6 +867,15 @@
              aria-label="Film scrubbed by your scroll, showing a business being discovered and booked"></video>
       <div class="story-shade" aria-hidden="true"></div>
     </div>
+    <aside class="dash-glass" aria-label="Owner dashboard preview">
+        <div class="dg-head"><span class="dg-title">Owner dashboard</span><span class="dg-live">today</span></div>
+        <ul>
+          <li><span>New enquiry answered</span><span>WhatsApp</span></li>
+          <li><span>Slot confirmed</span><span>calendar</span></li>
+          <li><span>Reminder sent</span><span>automatic</span></li>
+          <li><span>Review requested</span><span>Google</span></li>
+        </ul>
+      </aside>
     <div class="story-ui">
       <div class="story-top"><span id="story-pct">0%</span></div>
       <div>
@@ -715,7 +901,26 @@
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
+  <!-- GUILD GRID: founder + the seven systems, no fake team -->
+  <section class="guild" id="guild" aria-label="Who does the work">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <h2 class="big">One founder.<br />Seven systems.</h2>
+        <p class="lede">No account managers, no hand-offs. Sahil builds it, and the systems run the daily work.</p>
+      </div>
+      <div class="guild-grid"><article class="guild-cell founder" data-reveal><span class="role">Founder</span><h3>Sahil Kanojiya</h3><p>Builds every system himself and answers on WhatsApp. One person accountable, start to finish.</p></article>
+<article class="guild-cell " data-reveal><span class="role">Reception · 02</span><h3>AI WhatsApp Receptionist</h3><p>Replies to enquiries in seconds, answers common questions and confirms the slot. You can read every conversation.</p></article>
+<article class="guild-cell " data-reveal><span class="role">Appointments · 03</span><h3>Clinic OS</h3><p>Appointment booking, a reminder before the visit and a follow-up after it. Fewer empty slots, less phone time at the front desk.</p></article>
+<article class="guild-cell " data-reveal><span class="role">Bookings · 04</span><h3>Salon / Gym OS</h3><p>Bookings, membership renewals and win-back messages, sent on schedule instead of from memory.</p></article>
+<article class="guild-cell " data-reveal><span class="role">Reputation · 05</span><h3>Review Engine</h3><p>After a visit, happy customers get a link to review you on Google. Unhappy ones message you first, while you can still fix it.</p></article>
+<article class="guild-cell " data-reveal><span class="role">Enquiries · 06</span><h3>Lead Engine</h3><p>Every enquiry from your website, Instagram and WhatsApp in one list, with follow-ups sent on schedule.</p></article>
+<article class="guild-cell " data-reveal><span class="role">Content · 07</span><h3>AI Content System</h3><p>A monthly plan of reels and posts around your services and offers, ready for you to approve and post.</p></article>
+<article class="guild-cell " data-reveal><span class="role">Numbers · 08</span><h3>Owner Dashboard</h3><p>Bookings, leads and reviews on one screen. Open it with your morning chai and check the day in a minute.</p></article>
+</div>
+    </div>
+  </section>
+
+<!-- HOW IT WORKS -->
   <section class="how" id="how" aria-label="How it works">
     <div class="wrap">
       <div class="head" data-reveal>
@@ -914,6 +1119,7 @@
         <a href="https://wa.me/919225318257" target="_blank" rel="noopener" data-event="Contact">WhatsApp +91 92253 18257</a>
       </div>
     </div>
+    <div class="foot-word" aria-hidden="true">Inimit<b>a</b>ble</div>
     <div class="foot-legal">
       <span>© 2026 Inimitable Tech</span>
       <span>Found. Trusted. Booked.</span>
@@ -1479,6 +1685,92 @@
   /* section reveals handled by the jump-proof checker below */
 
   window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  /* menu overlay */
+  var overlay=document.getElementById("menu-overlay"),openBtn=document.getElementById("menu-open"),closeBtn=document.getElementById("menu-close");
+  function setMenu(open){
+    if(open){overlay.hidden=false;void overlay.offsetHeight;}
+    else{setTimeout(function(){if(!overlay.classList.contains("open"))overlay.hidden=true;},580);}
+    overlay.classList.toggle("open",open);
+    openBtn.setAttribute("aria-expanded",open?"true":"false");
+    document.body.style.overflow=open?"hidden":"";
+    if(open)closeBtn.focus(); else openBtn.focus();
+  }
+  openBtn.addEventListener("click",function(){setMenu(true);});
+  closeBtn.addEventListener("click",function(){setMenu(false);});
+  overlay.querySelectorAll("a[href^='#']").forEach(function(a){a.addEventListener("click",function(){setMenu(false);});});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&overlay.classList.contains("open"))setMenu(false);});
+  /* marquee content */
+  var mq=document.getElementById("mq-track"),words=["Found.","Trusted.","Booked."];
+  for(var r=0;r<4;r++)words.forEach(function(w,i){
+    var sp=document.createElement("span");sp.textContent=w;
+    if((r+i)%3===2)sp.className="fill";mq.appendChild(sp);
+  });
+  /* craft rows preview */
+  var rows=Array.prototype.slice.call(document.querySelectorAll(".craft-row"));
+  function show(row){
+    rows.forEach(function(x){x.classList.toggle("active",x===row);});
+    document.getElementById("cp-n").textContent=row.dataset.n;
+    document.getElementById("cp-name").textContent=row.dataset.name;
+    document.getElementById("cp-desc").textContent=row.dataset.desc;
+    document.getElementById("cp-tag").textContent=row.dataset.tag;
+  }
+  rows.forEach(function(row){
+    row.addEventListener("pointerenter",function(){show(row);});
+    row.addEventListener("focus",function(){show(row);});
+    row.addEventListener("click",function(){
+      show(row);
+      var t=document.getElementById("services");
+      if(t)t.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    });
+  });
+  if(rows[0])show(rows[0]);
+  /* custom cursor ring */
+  var cur=document.getElementById("cursor");
+  if(window.matchMedia("(pointer: fine)").matches){
+    var cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy,raf=0;
+    function frame(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;
+      cur.style.transform="translate("+(cx-0)+"px,"+cy+"px) translate(-50%,-50%)";
+      if(Math.abs(tx-cx)>.3||Math.abs(ty-cy)>.3)raf=requestAnimationFrame(frame);else raf=0;}
+    addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;cur.classList.add("on");
+      if(!raf)raf=requestAnimationFrame(frame);},{passive:true});
+    document.querySelectorAll("a,button,summary,.craft-row").forEach(function(el){
+      el.addEventListener("pointerenter",function(){cur.classList.add("big");});
+      el.addEventListener("pointerleave",function(){cur.classList.remove("big");});
+    });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!window.gsap)return;
+  gsap.registerPlugin(ScrollTrigger);
+  /* staggered hero entrance */
+  gsap.fromTo("[data-hero-fade]",{y:26,opacity:0},{y:0,opacity:1,duration:.8,ease:"power3.out",stagger:.12,delay:1.15,clearProps:"transform"});
+  /* parallax hero text fade on scroll */
+  gsap.to(".hero-copy",{y:-70,opacity:.15,ease:"none",
+    scrollTrigger:{trigger:".hero",start:"top top",end:"bottom 35%",scrub:true}});
+  gsap.to(".pend-stage",{y:50,ease:"none",
+    scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  /* scroll-driven word-by-word manifesto reveal */
+  var man=document.getElementById("manifesto-text");
+  if(man){
+    var highlights={"find":1,"trust":1,"book":1,"someone":1,"else.":1};
+    man.innerHTML=man.textContent.trim().split(/\s+/).map(function(w){
+      return '<span class="w'+(highlights[w]?" hl":"")+'">'+w+"</span>";}).join(" ");
+    gsap.to("#manifesto-text .w",{opacity:1,stagger:.06,ease:"none",
+      scrollTrigger:{trigger:".manifesto",start:"top 78%",end:"bottom 45%",scrub:.4}});
+  }
+  /* glass dashboard drifts over the film */
+  gsap.fromTo(".dash-glass",{y:60,opacity:0},{y:0,opacity:1,ease:"none",
+    scrollTrigger:{trigger:".story",start:"top 70%",end:"top 10%",scrub:.5}});
 })();
 </script>
 </body>
