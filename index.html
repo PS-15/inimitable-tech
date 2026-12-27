@@ -191,6 +191,8 @@
   .viz .bars i{flex:1;background:linear-gradient(180deg,var(--lime),rgba(198,255,74,.12));border-radius:6px 6px 0 0;animation:bars 1.6s ease-in-out infinite alternate}
   @keyframes bars{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
   .viz .bigword{font-size:74px;font-weight:650;text-transform:uppercase;line-height:1;color:var(--amber);white-space:nowrap}
+  .viz .stars{display:flex;align-items:center;gap:clamp(8px,1.6vw,16px);height:100%;width:100%;max-width:100%}
+  .viz .stars span{color:var(--amber);font-size:clamp(38px,4.6vw,56px);line-height:1;flex:0 1 auto}
   .viz .orbit{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;border:1px dashed rgba(240,234,216,.4);border-radius:50%;animation:spin 9s linear infinite}
   .viz .orbit i{position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--lime)}
   .viz .cube{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border:2px solid var(--lime);transform:rotate(18deg);animation:cube 5s ease-in-out infinite alternate}
@@ -514,6 +516,98 @@
     .row{grid-template-columns:52px 1fr 1.1fr auto;gap:16px}
   }
   html,body{overflow-x:clip}
+
+  /* ---------- plan detail popup: rolling glass card, ~75% of screen ---------- */
+  body.plan-open{overflow:hidden}
+  .plan-modal{position:fixed;inset:0;z-index:140;display:grid;place-items:center;
+    padding:20px;perspective:1400px}
+  .plan-modal[hidden]{display:none}
+  .plan-backdrop{position:absolute;inset:0;background:rgba(6,7,5,.66);
+    -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+  .plan-card{position:relative;width:75vw;height:75vh;height:75dvh;max-width:1180px;
+    display:grid;grid-template-columns:minmax(300px,38%) 1fr;overflow:hidden;
+    border-radius:30px;border:1px solid rgba(240,234,216,.34);
+    background:linear-gradient(150deg,rgba(52,58,38,.88),rgba(20,22,15,.92) 55%,rgba(12,13,9,.94));
+    -webkit-backdrop-filter:blur(22px) saturate(1.45);backdrop-filter:blur(22px) saturate(1.45);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.06),
+      0 44px 110px rgba(0,0,0,.62),0 18px 44px rgba(0,0,0,.42);
+    transform-origin:50% 100%;will-change:transform,opacity}
+  .plan-card.featured{border-color:rgba(198,255,74,.72);
+    background:linear-gradient(150deg,rgba(66,84,32,.90),rgba(22,26,14,.93) 55%,rgba(12,14,8,.95));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 0 0 1px rgba(198,255,74,.22),
+      0 44px 110px rgba(0,0,0,.62),0 18px 44px rgba(0,0,0,.42)}
+  .plan-close{position:absolute;top:16px;right:16px;z-index:3;width:48px;height:48px;
+    border-radius:50%;border:1px solid rgba(240,234,216,.42);cursor:pointer;
+    background:rgba(10,11,8,.55);color:var(--ink);font-size:22px;line-height:1;
+    display:grid;place-items:center;transition:background .25s,color .25s,transform .25s}
+  .plan-close:hover{background:var(--lime);color:#12140a;transform:rotate(90deg)}
+  .plan-left{padding:clamp(30px,4.5vh,52px) clamp(28px,3.4vw,48px);
+    display:flex;flex-direction:column;justify-content:center;gap:0;
+    border-right:1px solid rgba(240,234,216,.16)}
+  .plan-cat{color:var(--lime);display:block;margin-bottom:16px}
+  .plan-title{font-family:"Antonio","Arial Narrow",sans-serif;font-size:clamp(52px,6.4vw,96px);
+    font-weight:650;text-transform:uppercase;line-height:.94;letter-spacing:-.01em}
+  .plan-tagline{color:#e9e3cf;font-size:clamp(16px,1.7vw,19px);line-height:1.55;margin:18px 0 30px;max-width:380px}
+  .plan-price{font-family:"Antonio","Arial Narrow",sans-serif;font-size:clamp(54px,5.6vw,84px);
+    font-weight:650;line-height:1}
+  .plan-kind{color:#ddd6bf;font-size:14px;font-weight:600;margin-top:8px}
+  .plan-mo{margin-top:14px;font-size:18px;color:#e9e3cf}
+  .plan-mo strong{color:var(--lime);font-weight:800}
+  .plan-book{margin-top:34px;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+    min-height:58px;padding:16px 32px;border:0;border-radius:999px;cursor:pointer;
+    background:var(--lime);color:#12140a;font-weight:800;font-size:16.5px;
+    box-shadow:0 14px 34px rgba(0,0,0,.42);transition:transform .25s,box-shadow .25s}
+  .plan-book:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(0,0,0,.5)}
+  .plan-book .arr{display:inline-block;transition:transform .3s}
+  .plan-book:hover .arr{transform:translateX(4px)}
+  .plan-pay-note{margin-top:16px;color:#ddd6bf;font-size:14px;line-height:1.5}
+  .plan-right{overflow-y:auto;overscroll-behavior:contain;
+    padding:clamp(30px,4.5vh,52px) clamp(28px,3.4vw,52px) clamp(30px,4.5vh,52px) clamp(28px,3vw,44px);
+    scrollbar-width:thin;scrollbar-color:rgba(198,255,74,.55) transparent}
+  .plan-right::-webkit-scrollbar{width:6px}
+  .plan-right::-webkit-scrollbar-thumb{background:rgba(198,255,74,.5);border-radius:99px}
+  .plan-sec{margin-bottom:36px}
+  .plan-sec:last-child{margin-bottom:4px}
+  .plan-sec h4{font-family:"Antonio","Arial Narrow",sans-serif;font-size:clamp(26px,2.6vw,36px);
+    font-weight:600;text-transform:uppercase;line-height:1;margin-bottom:18px}
+  .plan-sec h4 .lime{color:var(--lime)}
+  .plan-list{list-style:none;display:grid;gap:13px}
+  .plan-list li{position:relative;padding-left:30px;color:#efe9d6;font-size:16.5px;line-height:1.55}
+  .plan-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--lime);font-weight:800}
+  .plan-list.perks li::before{content:"✦";font-size:14px;top:2px}
+  .plan-notes{list-style:none;display:grid;gap:11px}
+  .plan-notes li{position:relative;padding-left:22px;color:#cfc9ae;font-size:14.5px;line-height:1.6}
+  .plan-notes li::before{content:"—";position:absolute;left:0;color:var(--lime);font-weight:700}
+  .plan-book-mobile{display:none}
+  @media(max-width:860px){
+    .plan-modal{padding:12px}
+    .plan-card{width:92vw;height:auto;max-height:90vh;max-height:90dvh;
+      grid-template-columns:1fr;overflow-y:auto;overscroll-behavior:contain;border-radius:26px}
+    .plan-left{border-right:0;border-bottom:1px solid rgba(240,234,216,.16);
+      padding:34px 24px 26px;justify-content:flex-start}
+    .plan-title{font-size:clamp(46px,14vw,64px)}
+    .plan-tagline{margin:14px 0 22px}
+    .plan-price{font-size:clamp(48px,13vw,64px)}
+    .plan-left .plan-book{display:none}
+    .plan-right{overflow:visible;padding:28px 24px 10px}
+    .plan-sec{margin-bottom:30px}
+    .plan-list li{font-size:15.5px}
+    .plan-book-mobile{display:flex;position:sticky;bottom:0;z-index:2;
+      padding:14px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      background:linear-gradient(180deg,rgba(16,18,12,0),rgba(16,18,12,.94) 38%)}
+    .plan-book-mobile .plan-book{margin-top:0;width:100%}
+    .plan-close{top:12px;right:12px}
+  }
+  @media(prefers-reduced-transparency:reduce){
+    .plan-card,.plan-backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+    .plan-card{background:rgba(20,22,15,.98)}
+    .plan-backdrop{background:rgba(6,7,5,.86)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .plan-close,.plan-book,.plan-book .arr{transition:none}
+    .plan-close:hover{transform:none}
+    .plan-book:hover{transform:none}
+  }
 </style>
 <noscript><style>#loader{display:none}.manifesto .w{opacity:1}.caption{position:relative;opacity:1;margin-bottom:40px}.captions{min-height:0}.story{height:auto;min-height:100svh}.htrack{flex-wrap:wrap;width:auto}.panel{flex:1 1 280px;width:auto}.mobile-bar,.consent{display:none!important}</style></noscript>
 </head>
@@ -658,7 +752,7 @@
       </article>
       <article class="panel" data-hover>
         <div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="pnum">05</span><span class="mono lime">Ratings</span></div>
-        <div class="viz" aria-hidden="true"><div class="bigword" id="kinetic-word" style="font-size:54px">★ ★ ★ ★ ★</div></div>
+        <div class="viz" aria-hidden="true"><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></div>
         <div><h3>Review Engine</h3><p style="margin-top:14px">Happy customers asked at the right moment, so ratings climb.</p></div>
       </article>
       <article class="panel" data-hover>
@@ -979,6 +1073,42 @@
   <a class="mono" href="#top" data-hover>Back to top ↑</a>
 </footer>
 
+<!-- PLAN DETAIL POPUP : rolls in when any Choose is clicked -->
+<div class="plan-modal" id="planModal" hidden data-lenis-prevent>
+  <div class="plan-backdrop" id="planBackdrop"></div>
+  <div class="plan-card" id="planCard" role="dialog" aria-modal="true"
+       aria-labelledby="planTitle" aria-describedby="planTagline">
+    <button type="button" class="plan-close" id="planClose" aria-label="Close plan details">✕</button>
+    <div class="plan-left">
+      <span class="plan-cat mono pm-anim" id="planCat"></span>
+      <h3 class="plan-title pm-anim" id="planTitle"></h3>
+      <p class="plan-tagline pm-anim" id="planTagline"></p>
+      <p class="plan-price pm-anim" id="planPrice"></p>
+      <p class="plan-kind pm-anim" id="planKind"></p>
+      <p class="plan-mo pm-anim" id="planMo"></p>
+      <button type="button" class="plan-book pm-anim" data-plan-book>Book this plan <span class="arr">→</span></button>
+      <p class="plan-pay-note pm-anim">30% to start, 70% after the first draft. Start with the free audit — no obligation.</p>
+    </div>
+    <div class="plan-right" id="planRight">
+      <div class="plan-sec pm-anim">
+        <h4>What's <span class="lime">covered</span></h4>
+        <ul class="plan-list" id="planCovered"></ul>
+      </div>
+      <div class="plan-sec pm-anim">
+        <h4>Benefits <span class="lime">&amp; perks</span></h4>
+        <ul class="plan-list perks" id="planPerks"></ul>
+      </div>
+      <div class="plan-sec pm-anim">
+        <h4>Good to <span class="lime">know</span></h4>
+        <ul class="plan-notes" id="planNotes"></ul>
+      </div>
+    </div>
+    <div class="plan-book-mobile">
+      <button type="button" class="plan-book" data-plan-book>Book this plan <span class="arr">→</span></button>
+    </div>
+  </div>
+</div>
+
 <div class="mobile-bar" id="mobileBar">
   <a href="#book" data-track="mobile_bar_cta">Book free audit</a>
 </div>
@@ -1286,12 +1416,14 @@
   var lenis = null;
   if (window.Lenis) {
     lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
   }
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener("click", function(e){
+      if (a.classList.contains("choose")) return; /* Choose opens the plan popup instead */
       var target = document.querySelector(a.getAttribute("href"));
       if (!target) return;
       e.preventDefault();
@@ -1436,8 +1568,6 @@
       pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true
     }
   });
-  gsap.to("#kinetic-word", { xPercent: -38, ease: "none",
-    scrollTrigger: { trigger: ".hwrap", start: "top bottom", end: "bottom top", scrub: true } });
 
   /* ---------- craft rows + finale reveals ---------- */
   gsap.utils.toArray(".row").forEach(function(row, i){
@@ -1707,6 +1837,203 @@
     }
     card.addEventListener("pointerleave", leave);
     card.addEventListener("pointercancel", leave);
+  });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* Plan detail popup: any Choose rolls a glass card into the centre
+     (~75% of the screen; 92vw and scrollable on phones) with what's
+     covered, benefits and the fine print. Plan facts are read from the
+     pricing card itself, so the popup can never disagree with the grid.
+     Reduced motion: a plain fade, no roll. Without this script, Choose
+     still jumps to the booking form as before. */
+  var modal = document.getElementById("planModal");
+  var card = document.getElementById("planCard");
+  var backdrop = document.getElementById("planBackdrop");
+  var closeBtn = document.getElementById("planClose");
+  if (!modal || !card) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var open = false, animating = false, lastTrigger = null, currentPlan = "";
+
+  function text(el, sel){
+    var n = el.querySelector(sel);
+    return n ? n.textContent.trim() : "";
+  }
+  function fillList(id, items){
+    var ul = document.getElementById(id);
+    ul.textContent = "";
+    items.forEach(function(item){
+      var li = document.createElement("li");
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+  }
+
+  function populate(choose){
+    var src = choose.closest(".glass-card");
+    if (!src) return false;
+    currentPlan = choose.getAttribute("data-plan") || "";
+    var isCombo = currentPlan.indexOf("Combo:") === 0;
+    var isWebsite = currentPlan.indexOf("Website:") === 0;
+    var isOS = currentPlan.indexOf("Business OS:") === 0;
+    var isContent = currentPlan === "Business OS: AI Content";
+    document.getElementById("planCat").textContent =
+      isCombo ? "Website + Business OS" : isWebsite ? "Website only" : "Business OS only";
+    document.getElementById("planTitle").textContent = text(src, ".plan-name");
+    document.getElementById("planTagline").textContent = text(src, ".plan-line");
+    document.getElementById("planPrice").textContent = text(src, ".price-num");
+    document.getElementById("planKind").textContent = text(src, ".price-kind");
+    document.getElementById("planMo").textContent = text(src, ".price-mo");
+    card.classList.toggle("featured", src.classList.contains("featured"));
+
+    var covered = [];
+    src.querySelectorAll(".plan-includes li").forEach(function(li){
+      covered.push(li.textContent.trim());
+    });
+    fillList("planCovered", covered);
+
+    var perks = [
+      "Free audit first: we show where enquiries leak, then confirm the exact plan and price",
+      "You see the first draft before the 70% balance is due — nothing goes live without your approval",
+      "You deal with Sahil directly: the audit, the draft and the launch"
+    ];
+    if (isCombo) perks.push("Care is included in the monthly fee — support, small updates and the day-to-day running");
+    else if (isWebsite) perks.push("Care keeps it looked after: support when you need help and small content updates");
+    else if (isContent) perks.push("Your profiles stay active while you focus on customers");
+    else if (isOS) perks.push("The monthly fee covers the day-to-day running and support, so the system keeps working in the background");
+    if ((isCombo || isOS) && !isContent) perks.push("Enquiries answered and follow-ups looked after, even outside your working hours");
+    fillList("planPerks", perks);
+
+    var notes = [
+      "Payment: 30% to start, 70% after you see the first draft. The monthly amount is separate.",
+      "Prices are shown before taxes as applicable."
+    ];
+    if ((isCombo || isOS) && !isContent) notes.push("Where WhatsApp automation is part of your setup, message costs sit in your own wallet — about ₹100 to ₹300 a month. We earn nothing on them.");
+    if (isCombo || isWebsite) notes.push("Domain and hosting arrangements are confirmed with you on the call, before anything is bought.");
+    notes.push("We reply on WhatsApp within one working day, usually much sooner.");
+    fillList("planNotes", notes);
+    return true;
+  }
+
+  function lockScroll(lock){
+    document.body.classList.toggle("plan-open", lock);
+    if (window.__lenis) { if (lock) window.__lenis.stop(); else window.__lenis.start(); }
+  }
+  function focusables(){
+    return Array.prototype.filter.call(
+      card.querySelectorAll("button, a[href], [tabindex]:not([tabindex='-1'])"),
+      function(el){ return el.offsetParent !== null; });
+  }
+
+  function openModal(choose){
+    if (open || animating || !populate(choose)) return;
+    open = true; lastTrigger = choose;
+    modal.hidden = false;
+    lockScroll(true);
+    document.getElementById("planRight").scrollTop = 0;
+    card.scrollTop = 0;
+    if (window.gsap && !reduced) {
+      animating = true;
+      gsap.killTweensOf([card, backdrop]);
+      gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: .4, ease: "power2.out" });
+      /* the roll: card unrolls up from its bottom edge with a spring settle */
+      gsap.fromTo(card,
+        { rotationX: 68, rotationY: -16, y: 130, scale: .8, opacity: 0, transformPerspective: 1400 },
+        { rotationX: 0, rotationY: 0, y: 0, scale: 1, opacity: 1,
+          duration: .85, ease: "back.out(1.35)",
+          onComplete: function(){ animating = false; gsap.set(card, { clearProps: "transform" }); } });
+      gsap.fromTo(card.querySelectorAll(".pm-anim"),
+        { y: 34, opacity: 0 },
+        { y: 0, opacity: 1, duration: .55, ease: "power3.out", stagger: .055, delay: .18,
+          clearProps: "transform,opacity" });
+      /* failsafe: never leave the card rolled away if frames are throttled */
+      setTimeout(function(){
+        if (open && animating) {
+          gsap.killTweensOf([card, backdrop]);
+          gsap.set([card, backdrop], { clearProps: "all" });
+          gsap.set(card.querySelectorAll(".pm-anim"), { clearProps: "transform,opacity" });
+          animating = false;
+        }
+      }, 1150);
+    } else if (window.gsap && reduced) {
+      gsap.fromTo([backdrop, card], { opacity: 0 }, { opacity: 1, duration: .2, ease: "power1.out",
+        clearProps: "opacity" });
+    }
+    closeBtn.focus();
+  }
+
+  function closeModal(after){
+    if (!open) { if (after) after(); return; }
+    open = false;
+    function done(){
+      modal.hidden = true;
+      lockScroll(false);
+      animating = false;
+      if (window.gsap) { gsap.killTweensOf([card, backdrop]); gsap.set([card, backdrop], { clearProps: "all" }); }
+      if (after) after();
+      else if (lastTrigger) lastTrigger.focus();
+    }
+    if (window.gsap && !reduced) {
+      animating = true;
+      gsap.killTweensOf([card, backdrop]);
+      gsap.to(backdrop, { opacity: 0, duration: .35, ease: "power2.in" });
+      gsap.to(card,
+        { rotationX: 54, rotationY: 12, y: 110, scale: .86, opacity: 0,
+          transformPerspective: 1400, duration: .45, ease: "power3.in", onComplete: done });
+      setTimeout(function(){ if (animating && !open) done(); }, 650);
+    } else if (window.gsap && reduced) {
+      gsap.to([backdrop, card], { opacity: 0, duration: .18, ease: "power1.in", onComplete: done });
+    } else done();
+  }
+
+  document.querySelectorAll(".choose[data-plan]").forEach(function(choose){
+    choose.setAttribute("aria-haspopup", "dialog");
+    choose.addEventListener("click", function(e){
+      e.preventDefault();
+      openModal(choose);
+    });
+  });
+  closeBtn.addEventListener("click", function(){ closeModal(); });
+  backdrop.addEventListener("click", function(){ closeModal(); });
+
+  /* Book this plan: pre-fill the form, close, glide to booking */
+  card.querySelectorAll("[data-plan-book]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var sel = document.getElementById("fPlan");
+      if (sel) for (var i = 0; i < sel.options.length; i++)
+        if (sel.options[i].text === currentPlan) sel.selectedIndex = i;
+      closeModal(function(){
+        var book = document.getElementById("book");
+        if (!book) return;
+        var y = Math.max(0, book.getBoundingClientRect().top + (window.scrollY || 0) - 64);
+        var startY = window.scrollY || 0;
+        if (window.__lenis && !reduced) window.__lenis.scrollTo(y, { duration: 1.4 });
+        else window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
+        /* guarantee arrival even if the smooth-scroll engine stalls */
+        setTimeout(function(){
+          if (Math.abs((window.scrollY || 0) - startY) < 12 &&
+              Math.abs((window.scrollY || 0) - y) > 12) {
+            window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
+          }
+        }, 900);
+        var name = document.getElementById("fName");
+        if (name) setTimeout(function(){ name.focus({ preventScroll: true }); }, reduced ? 60 : 900);
+      });
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (!open) return;
+    if (e.key === "Escape") { e.preventDefault(); closeModal(); return; }
+    if (e.key !== "Tab") return;
+    var items = focusables();
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (!card.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
   });
 })();
 </script>
