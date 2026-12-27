@@ -346,6 +346,70 @@
       bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
 
+  /* ---------- Apple-style card lift: soft 15% resting shadow, hover lift + tilt ----------
+     Resting shadow is rgba(0,0,0,.15) on every card. The deeper hover shadow lives on
+     a ::after layer behind the card and only its opacity animates, so motion stays on
+     transform/opacity. Tilt toward the cursor (max 3deg) is added by script below;
+     without it, hover still lifts. Glass pricing keeps its transparency untouched. */
+  .panel,.glass-card,.craft .row,.faq details{
+    position:relative;z-index:0;
+    box-shadow:0 14px 34px rgba(0,0,0,.15);
+    transition:transform .3s ease;
+  }
+  .panel{overflow:visible}
+  .panel .viz{overflow:hidden}
+  .glass-card{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06),
+      0 14px 34px rgba(0,0,0,.15);
+  }
+  .glass-card.featured{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(198,255,74,.25),
+      0 16px 38px rgba(0,0,0,.15);
+  }
+  .craft .row{
+    overflow:visible;border:1px solid var(--line);border-radius:22px;
+    background:linear-gradient(165deg,rgba(240,234,216,.05),rgba(240,234,216,.012));
+    padding:30px 28px;margin-bottom:14px;
+  }
+  .craft .row:last-child{border-bottom:1px solid var(--line);margin-bottom:0}
+  .craft .row::before{border-radius:inherit}
+  .faq details{
+    border:1px solid var(--line);border-radius:22px;
+    background:linear-gradient(165deg,rgba(240,234,216,.05),rgba(240,234,216,.012));
+    padding:6px 28px;margin-bottom:14px;
+  }
+  .faq details:last-child{border-bottom:1px solid var(--line);margin-bottom:0}
+  .panel::after,.glass-card::after,.craft .row::after,.faq details::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+    box-shadow:0 34px 64px -14px rgba(0,0,0,.48),0 18px 38px rgba(0,0,0,.30);
+    opacity:0;transition:opacity .3s ease;
+  }
+  @media(hover:hover) and (pointer:fine){
+    .panel:hover,.glass-card:hover,.craft .row:hover,.faq details:hover{
+      transform:translateY(-6px) scale(1.01);z-index:2;
+    }
+    .panel:hover::after,.glass-card:hover::after,.craft .row:hover::after,.faq details:hover::after,
+    .glass-card:focus-within::after,.faq details:focus-within::after{opacity:1}
+  }
+  /* script-driven tilt supplies its own smoothing, so no CSS transition fighting it */
+  html.tilt-on .panel,html.tilt-on .glass-card,html.tilt-on .craft .row,html.tilt-on .faq details{
+    transition:none;
+  }
+  /* touch: a press, never a stuck hover */
+  @media(hover:none){
+    .panel:active,.glass-card:active,.craft .row:active,.faq details:active{transform:scale(.99)}
+  }
+  @media(max-width:760px){
+    .craft .row{padding:24px 20px}
+    .faq details{padding:4px 20px}
+  }
+  /* reduced motion: shadow deepens, nothing lifts */
+  @media(prefers-reduced-motion:reduce){
+    .panel,.glass-card,.craft .row,.faq details{transition:none}
+    .panel:hover,.glass-card:hover,.craft .row:hover,.faq details:hover,
+    .panel:active,.glass-card:active,.craft .row:active,.faq details:active{transform:none}
+  }
+
   /* static fallback (reduced motion / no GSAP): nothing clipped */
   html.static .htrack{flex-wrap:wrap;width:auto}
   html.static .panel{flex:1 1 300px;width:auto}
@@ -1321,6 +1385,74 @@
       "\nBusiness: " + biz + "\nWhatsApp: " + phone + "\nInterested in: " + plan;
     track("booking_whatsapp", { plan: plan });
     window.open("https://wa.me/919225318257?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* Card lift + slight 3D tilt toward the cursor (max 3deg), Apple-style.
+     Fine pointers only: touch keeps the CSS press effect, reduced motion
+     keeps the deeper shadow with no lift. Transform is the only property
+     animated, eased with a lerp so it settles in roughly 300ms. */
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cards = document.querySelectorAll(".panel, .glass-card, .craft .row, .faq details");
+  if (!cards.length) return;
+  document.documentElement.classList.add("tilt-on");
+  var MAX_TILT = 3, LIFT = -6, SCALE = 1.01;
+
+  cards.forEach(function(card){
+    var cur = { rx: 0, ry: 0, y: 0, s: 1 };
+    var tgt = { rx: 0, ry: 0, y: 0, s: 1 };
+    var raf = 0, last = 0, inside = false;
+
+    function frame(now){
+      raf = 0;
+      var dt = Math.min(50, now - (last || now)); last = now;
+      var k = 1 - Math.exp(-dt / 95); /* ~300ms settle */
+      var done = true;
+      ["rx", "ry", "y", "s"].forEach(function(key){
+        cur[key] += (tgt[key] - cur[key]) * k;
+        if (Math.abs(tgt[key] - cur[key]) > 0.001) done = false;
+      });
+      if (done && !inside) {
+        card.style.transform = "";
+        card.style.willChange = "";
+        last = 0;
+        return;
+      }
+      card.style.transform =
+        "perspective(1000px) translateY(" + cur.y.toFixed(2) + "px) scale(" + cur.s.toFixed(4) +
+        ") rotateX(" + cur.rx.toFixed(2) + "deg) rotateY(" + cur.ry.toFixed(2) + "deg)";
+      raf = requestAnimationFrame(frame);
+    }
+    function kick(){ if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+
+    card.addEventListener("pointerenter", function(e){
+      if (e.pointerType === "touch") return;
+      inside = true;
+      card.style.willChange = "transform";
+      tgt.y = LIFT; tgt.s = SCALE;
+      kick();
+    });
+    card.addEventListener("pointermove", function(e){
+      if (e.pointerType === "touch" || !inside) return;
+      var r = card.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var nx = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
+      var ny = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
+      tgt.ry = nx * MAX_TILT * 2;
+      tgt.rx = -ny * MAX_TILT * 2;
+      kick();
+    });
+    function leave(){
+      inside = false;
+      tgt.rx = 0; tgt.ry = 0; tgt.y = 0; tgt.s = 1;
+      kick();
+    }
+    card.addEventListener("pointerleave", leave);
+    card.addEventListener("pointercancel", leave);
   });
 })();
 </script>
