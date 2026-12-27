@@ -267,7 +267,8 @@
     background:linear-gradient(150deg,rgba(198,255,74,.20),rgba(255,255,255,.09) 55%,rgba(0,0,0,.10));
     border-color:rgba(198,255,74,.75);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(198,255,74,.25),0 30px 70px rgba(0,0,0,.45)}
-  .plan-name{font-size:36px;font-weight:600;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+  .plan-name{font-size:36px;font-weight:600;text-transform:uppercase;line-height:1;letter-spacing:.01em;
+    white-space:nowrap;overflow-wrap:normal;word-break:normal}
   .plan-line{color:#e9e3cf;line-height:1.55;font-size:15.5px;margin:12px 0 16px}
   .plan-includes{list-style:none;margin:0 0 26px;flex:1;display:grid;gap:9px;align-content:start}
   .plan-includes li{position:relative;padding-left:22px;color:#e9e3cf;font-size:14.5px;line-height:1.45}
@@ -543,10 +544,17 @@
   .plan-close:hover{background:var(--lime);color:#12140a;transform:rotate(90deg)}
   .plan-left{padding:clamp(30px,4.5vh,52px) clamp(28px,3.4vw,48px);
     display:flex;flex-direction:column;justify-content:center;gap:0;
-    border-right:1px solid rgba(240,234,216,.16)}
+    border-right:1px solid rgba(240,234,216,.16);container-type:inline-size}
   .plan-cat{color:var(--lime);display:block;margin-bottom:16px}
-  .plan-title{font-family:"Antonio","Arial Narrow",sans-serif;font-size:clamp(52px,6.4vw,96px);
-    font-weight:650;text-transform:uppercase;line-height:.94;letter-spacing:-.01em}
+  /* Plan names never break mid-word (PREMIUM once split PREMIU/M): nowrap,
+     and the size is tied to the left column's own width via cqw, so the
+     longest names fit at every viewport. .is-long (Salon / Gym, AI Content)
+     steps down further; script adds it from the name length. */
+  .plan-title{font-family:"Antonio","Arial Narrow",sans-serif;
+    font-size:clamp(42px,5.4vw,84px);font-size:clamp(38px,23.5cqw,88px);
+    font-weight:650;text-transform:uppercase;line-height:.94;letter-spacing:-.01em;
+    white-space:nowrap;overflow-wrap:normal;word-break:normal}
+  .plan-title.is-long{font-size:clamp(34px,4.3vw,68px);font-size:clamp(30px,18cqw,70px)}
   .plan-tagline{color:#e9e3cf;font-size:clamp(16px,1.7vw,19px);line-height:1.55;margin:18px 0 30px;max-width:380px}
   .plan-price{font-family:"Antonio","Arial Narrow",sans-serif;font-size:clamp(54px,5.6vw,84px);
     font-weight:650;line-height:1}
@@ -585,7 +593,7 @@
       grid-template-columns:1fr;overflow-y:auto;overscroll-behavior:contain;border-radius:26px}
     .plan-left{border-right:0;border-bottom:1px solid rgba(240,234,216,.16);
       padding:34px 24px 26px;justify-content:flex-start}
-    .plan-title{font-size:clamp(46px,14vw,64px)}
+    /* title size comes from the cqw rules above, column is full width here */
     .plan-tagline{margin:14px 0 22px}
     .plan-price{font-size:clamp(48px,13vw,64px)}
     .plan-left .plan-book{display:none}
@@ -607,6 +615,27 @@
     .plan-close,.plan-book,.plan-book .arr{transition:none}
     .plan-close:hover{transform:none}
     .plan-book:hover{transform:none}
+  }
+
+  /* ---------- 3D bend: pricing cards + plan popup ----------
+     Script drives transform only (perspective rotate + skew + scale, with the
+     transform-origin drifting toward the cursor so the card flexes rather
+     than tilts flat) and springs back on leave. The glare is a clipped layer
+     whose inner disc is moved by transform, never by background repaint. */
+  .bend-glare{position:absolute;inset:0;border-radius:inherit;overflow:hidden;
+    pointer-events:none;z-index:1;opacity:0}
+  .bend-glare i{position:absolute;left:0;top:0;width:150%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.20) 0%,rgba(198,255,74,.09) 34%,rgba(255,255,255,0) 64%);
+    will-change:transform}
+  .plan-card .bend-glare i{width:62%}
+  /* script supplies its own spring smoothing on touch too, so the CSS
+     transition / press-scale must not fight the inline transform */
+  html.bend-on .plan-grid .glass-card{transition:none}
+  @media(hover:none){
+    html.bend-on .plan-grid .glass-card:active{transform:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .bend-glare{display:none}
   }
 </style>
 <noscript><style>#loader{display:none}.manifesto .w{opacity:1}.caption{position:relative;opacity:1;margin-bottom:40px}.captions{min-height:0}.story{height:auto;min-height:100svh}.htrack{flex-wrap:wrap;width:auto}.panel{flex:1 1 280px;width:auto}.mobile-bar,.consent{display:none!important}</style></noscript>
@@ -1775,68 +1804,152 @@
 <script>
 (function(){
   "use strict";
-  /* Card lift + slight 3D tilt toward the cursor (max 3deg), Apple-style.
-     Fine pointers only: touch keeps the CSS press effect, reduced motion
-     keeps the deeper shadow with no lift. Transform is the only property
-     animated, eased with a lerp so it settles in roughly 300ms. */
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  /* Card lift + 3D bend toward the cursor, Apple-style.
+     Pricing cards bend properly: tighter perspective, up to ~7deg of
+     rotateX/rotateY, a whisper of skew, scale that stretches toward the
+     cursor, the transform-origin drifting with it so the card flexes, and
+     a glare disc that follows the cursor. Every other card keeps the
+     gentler 3deg tilt. A spring (slightly underdamped) drives everything,
+     so leaving overshoots a touch and settles, instead of stopping dead.
+     Transform and opacity are the only properties animated.
+     Touch: pressing a pricing card bends it slightly toward the finger;
+     releasing (or scrolling away) springs it back. Reduced motion: no
+     script motion at all, the deeper shadow still shows on hover. */
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var cards = document.querySelectorAll(".panel, .glass-card, .craft .row, .faq details");
   if (!cards.length) return;
-  document.documentElement.classList.add("tilt-on");
-  var MAX_TILT = 3, LIFT = -6, SCALE = 1.01;
+  document.documentElement.classList.add("bend-on");
+  if (fine) document.documentElement.classList.add("tilt-on");
+
+  var KEYS = ["rx", "ry", "skx", "sky", "y", "sx", "sy", "ox", "oy", "gx", "gy", "go"];
+  var REST = { rx: 0, ry: 0, skx: 0, sky: 0, y: 0, sx: 1, sy: 1, ox: 50, oy: 50, gx: .5, gy: .5, go: 0 };
 
   cards.forEach(function(card){
-    var cur = { rx: 0, ry: 0, y: 0, s: 1 };
-    var tgt = { rx: 0, ry: 0, y: 0, s: 1 };
-    var raf = 0, last = 0, inside = false;
+    var pricing = !!card.closest(".plan-grid");
+    if (!pricing && !fine) return; /* touch bend is for pricing cards */
+    var P = pricing ? 850 : 1000;          /* perspective: tighter = more bend */
+    var MAX = pricing ? 7 : 3;             /* degrees at the card edge */
+    var LIFT = pricing ? -8 : -6;
+    var SX = pricing ? 1.022 : 1.01, SY = pricing ? 1.018 : 1.01;
+
+    var glare = null, glareDisc = null;
+    if (pricing) {
+      glare = document.createElement("span");
+      glare.className = "bend-glare";
+      glare.setAttribute("aria-hidden", "true");
+      glareDisc = document.createElement("i");
+      glare.appendChild(glareDisc);
+      card.appendChild(glare);
+    }
+
+    var cur = {}, tgt = {}, vel = {};
+    KEYS.forEach(function(k){ cur[k] = REST[k]; tgt[k] = REST[k]; vel[k] = 0; });
+    var raf = 0, last = 0, inside = false, pressed = false, rect = null;
 
     function frame(now){
       raf = 0;
-      var dt = Math.min(50, now - (last || now)); last = now;
-      var k = 1 - Math.exp(-dt / 95); /* ~300ms settle */
-      var done = true;
-      ["rx", "ry", "y", "s"].forEach(function(key){
-        cur[key] += (tgt[key] - cur[key]) * k;
-        if (Math.abs(tgt[key] - cur[key]) > 0.001) done = false;
+      var dt = Math.min(32, now - (last || now)) / 1000; last = now;
+      if (dt > 0) {
+        var stiff = 110, damp = 15; /* zeta ~0.72: springy, one soft overshoot */
+        KEYS.forEach(function(k){
+          vel[k] += ((tgt[k] - cur[k]) * stiff - vel[k] * damp) * dt;
+          cur[k] += vel[k] * dt;
+        });
+      }
+      var settled = KEYS.every(function(k){
+        var eps = (k === "ox" || k === "oy" || k === "y") ? 0.05 : 0.002;
+        return Math.abs(tgt[k] - cur[k]) < eps && Math.abs(vel[k]) < eps * 20;
       });
-      if (done && !inside) {
-        card.style.transform = "";
-        card.style.willChange = "";
+      if (settled) KEYS.forEach(function(k){ cur[k] = tgt[k]; vel[k] = 0; });
+      card.style.transformOrigin = cur.ox.toFixed(1) + "% " + cur.oy.toFixed(1) + "%";
+      card.style.transform =
+        "perspective(" + P + "px) translateY(" + cur.y.toFixed(2) + "px)" +
+        " rotateX(" + cur.rx.toFixed(2) + "deg) rotateY(" + cur.ry.toFixed(2) + "deg)" +
+        " skewX(" + cur.skx.toFixed(2) + "deg) skewY(" + cur.sky.toFixed(2) + "deg)" +
+        " scale(" + cur.sx.toFixed(4) + "," + cur.sy.toFixed(4) + ")";
+      if (glare && rect) {
+        glare.style.opacity = Math.max(0, Math.min(1, cur.go)).toFixed(3);
+        glareDisc.style.transform =
+          "translate(calc(-50% + " + (cur.gx * rect.width).toFixed(1) + "px)," +
+          " calc(-50% + " + (cur.gy * rect.height).toFixed(1) + "px))";
+      }
+      if (settled) { /* pose reached: stop the loop until the cursor moves */
+        if (!inside && !pressed) {
+          card.style.transform = "";
+          card.style.transformOrigin = "";
+          card.style.willChange = "";
+          if (glare) glare.style.opacity = "0";
+        }
         last = 0;
         return;
       }
-      card.style.transform =
-        "perspective(1000px) translateY(" + cur.y.toFixed(2) + "px) scale(" + cur.s.toFixed(4) +
-        ") rotateX(" + cur.rx.toFixed(2) + "deg) rotateY(" + cur.ry.toFixed(2) + "deg)";
       raf = requestAnimationFrame(frame);
     }
     function kick(){ if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
 
-    card.addEventListener("pointerenter", function(e){
-      if (e.pointerType === "touch") return;
-      inside = true;
-      card.style.willChange = "transform";
-      tgt.y = LIFT; tgt.s = SCALE;
-      kick();
-    });
-    card.addEventListener("pointermove", function(e){
-      if (e.pointerType === "touch" || !inside) return;
-      var r = card.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      var nx = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
-      var ny = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
-      tgt.ry = nx * MAX_TILT * 2;
-      tgt.rx = -ny * MAX_TILT * 2;
-      kick();
-    });
-    function leave(){
-      inside = false;
-      tgt.rx = 0; tgt.ry = 0; tgt.y = 0; tgt.s = 1;
+    function aim(e, strength){
+      rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      var py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      var nx = px - .5, ny = py - .5;
+      tgt.ry = nx * MAX * 2 * strength;
+      tgt.rx = -ny * MAX * 2 * strength;
+      if (pricing) {
+        tgt.skx = -tgt.ry * .2;   /* flex, not just tilt: ~1.4deg at the edge */
+        tgt.sky = tgt.rx * .14;
+        tgt.ox = 50 + nx * 38;    /* origin chases the cursor, far edge swings */
+        tgt.oy = 50 + ny * 38;
+        tgt.sx = SX + Math.abs(nx) * .012;
+        tgt.sy = SY + Math.abs(ny) * .012;
+        tgt.gx = px; tgt.gy = py; tgt.go = 1;
+      }
       kick();
     }
-    card.addEventListener("pointerleave", leave);
-    card.addEventListener("pointercancel", leave);
+    function rest(){
+      KEYS.forEach(function(k){ tgt[k] = REST[k]; });
+      kick();
+    }
+
+    if (fine) {
+      card.addEventListener("pointerenter", function(e){
+        if (e.pointerType === "touch") return;
+        inside = true;
+        card.style.willChange = "transform";
+        tgt.y = LIFT; tgt.sx = SX; tgt.sy = SY;
+        aim(e, 1);
+      });
+      card.addEventListener("pointermove", function(e){
+        if (e.pointerType === "touch" || !inside) return;
+        tgt.y = LIFT;
+        aim(e, 1);
+      });
+      card.addEventListener("pointerleave", function(e){
+        if (e.pointerType === "touch") return;
+        inside = false;
+        if (!pressed) rest();
+      });
+    }
+    if (pricing) {
+      /* touch press: a slight bend toward the finger, spring back on release.
+         No preventDefault, so taps and scrolling behave exactly as before. */
+      card.addEventListener("pointerdown", function(e){
+        if (e.pointerType !== "touch") return;
+        pressed = true;
+        card.style.willChange = "transform";
+        tgt.y = 0; tgt.sx = .99; tgt.sy = .99;
+        aim(e, .42);
+        tgt.sx = .99; tgt.sy = .99; /* aim() stretches; a press should give */
+      });
+      ["pointerup", "pointercancel"].forEach(function(type){
+        card.addEventListener(type, function(e){
+          if (e.pointerType !== "touch" || !pressed) return;
+          pressed = false;
+          if (!inside) rest();
+        });
+      });
+    }
   });
 })();
 </script>
@@ -1881,7 +1994,9 @@
     var isContent = currentPlan === "Business OS: AI Content";
     document.getElementById("planCat").textContent =
       isCombo ? "Website + Business OS" : isWebsite ? "Website only" : "Business OS only";
-    document.getElementById("planTitle").textContent = text(src, ".plan-name");
+    var planTitle = document.getElementById("planTitle");
+    planTitle.textContent = text(src, ".plan-name");
+    planTitle.classList.toggle("is-long", planTitle.textContent.length > 8);
     document.getElementById("planTagline").textContent = text(src, ".plan-line");
     document.getElementById("planPrice").textContent = text(src, ".price-num");
     document.getElementById("planKind").textContent = text(src, ".price-kind");
@@ -1927,9 +2042,114 @@
       function(el){ return el.offsetParent !== null; });
   }
 
+  /* 3D bend once the card has rolled in: it flexes gently toward the
+     cursor (max ~3.5deg on a card this size, so text stays easy to read),
+     glare following, and springs back on leave. Touch press bends it a
+     little toward the finger. Transform/opacity only, same spring as the
+     pricing cards. Bend stays off while GSAP owns the transform for the
+     roll in/out, and hands its exact pose back when closing. */
+  var bendReady = false, bendRaf = 0, bendLast = 0, bendRect = null;
+  var BKEYS = ["rx", "ry", "skx", "sky", "s", "ox", "oy", "gx", "gy", "go"];
+  var BREST = { rx: 0, ry: 0, skx: 0, sky: 0, s: 1, ox: 50, oy: 50, gx: .5, gy: .5, go: 0 };
+  var bCur = {}, bTgt = {}, bVel = {};
+  BKEYS.forEach(function(k){ bCur[k] = BREST[k]; bTgt[k] = BREST[k]; bVel[k] = 0; });
+  var bendGlare = null, bendDisc = null;
+  if (!reduced) {
+    bendGlare = document.createElement("span");
+    bendGlare.className = "bend-glare";
+    bendGlare.setAttribute("aria-hidden", "true");
+    bendDisc = document.createElement("i");
+    bendGlare.appendChild(bendDisc);
+    card.appendChild(bendGlare);
+  }
+  function bendFrame(now){
+    bendRaf = 0;
+    var dt = Math.min(32, now - (bendLast || now)) / 1000; bendLast = now;
+    if (dt > 0) BKEYS.forEach(function(k){
+      bVel[k] += ((bTgt[k] - bCur[k]) * 95 - bVel[k] * 13.5) * dt;
+      bCur[k] += bVel[k] * dt;
+    });
+    var settled = BKEYS.every(function(k){
+      var eps = (k === "ox" || k === "oy") ? 0.05 : 0.002;
+      return Math.abs(bTgt[k] - bCur[k]) < eps && Math.abs(bVel[k]) < eps * 20;
+    });
+    if (settled) BKEYS.forEach(function(k){ bCur[k] = bTgt[k]; bVel[k] = 0; });
+    if (bendReady) {
+      card.style.transformOrigin = bCur.ox.toFixed(1) + "% " + bCur.oy.toFixed(1) + "%";
+      card.style.transform =
+        "perspective(1400px) rotateX(" + bCur.rx.toFixed(2) + "deg)" +
+        " rotateY(" + bCur.ry.toFixed(2) + "deg)" +
+        " skewX(" + bCur.skx.toFixed(2) + "deg) skewY(" + bCur.sky.toFixed(2) + "deg)" +
+        " scale(" + bCur.s.toFixed(4) + ")";
+    }
+    if (bendGlare && bendRect) {
+      bendGlare.style.opacity = Math.max(0, Math.min(1, bCur.go)).toFixed(3);
+      bendDisc.style.transform =
+        "translate(calc(-50% + " + (bCur.gx * bendRect.width).toFixed(1) + "px)," +
+        " calc(-50% + " + (bCur.gy * bendRect.height).toFixed(1) + "px))";
+    }
+    if (settled) { /* pose reached: stop until the cursor moves again */
+      if (bTgt.go === 0 && bendReady) {
+        card.style.transform = "";
+        card.style.transformOrigin = "";
+        if (bendGlare) bendGlare.style.opacity = "0";
+      }
+      bendLast = 0;
+      return;
+    }
+    bendRaf = requestAnimationFrame(bendFrame);
+  }
+  function bendKick(){ if (!bendRaf) { bendLast = 0; bendRaf = requestAnimationFrame(bendFrame); } }
+  function bendAim(e, strength){
+    bendRect = card.getBoundingClientRect();
+    if (!bendRect.width || !bendRect.height) return;
+    var px = Math.max(0, Math.min(1, (e.clientX - bendRect.left) / bendRect.width));
+    var py = Math.max(0, Math.min(1, (e.clientY - bendRect.top) / bendRect.height));
+    var nx = px - .5, ny = py - .5;
+    bTgt.ry = nx * 7 * strength;
+    bTgt.rx = -ny * 6 * strength;
+    bTgt.skx = -bTgt.ry * .18;
+    bTgt.sky = bTgt.rx * .12;
+    bTgt.ox = 50 + nx * 30;
+    bTgt.oy = 50 + ny * 30;
+    bTgt.s = strength < 1 ? .995 : 1.006;
+    bTgt.gx = px; bTgt.gy = py; bTgt.go = 1;
+    bendKick();
+  }
+  function bendRest(){
+    BKEYS.forEach(function(k){ bTgt[k] = BREST[k]; });
+    bendKick();
+  }
+  function bendReset(){
+    bendReady = false;
+    if (bendRaf) cancelAnimationFrame(bendRaf);
+    bendRaf = 0; bendLast = 0;
+    BKEYS.forEach(function(k){ bCur[k] = BREST[k]; bTgt[k] = BREST[k]; bVel[k] = 0; });
+    if (bendGlare) bendGlare.style.opacity = "0";
+  }
+  card.addEventListener("pointermove", function(e){
+    if (!bendReady || !open || animating || e.pointerType === "touch") return;
+    bendAim(e, 1);
+  });
+  card.addEventListener("pointerleave", function(e){
+    if (!bendReady || e.pointerType === "touch") return;
+    bendRest();
+  });
+  card.addEventListener("pointerdown", function(e){
+    if (!bendReady || !open || animating || e.pointerType !== "touch") return;
+    bendAim(e, .38); /* slight press bend; scrolling/taps untouched */
+  });
+  ["pointerup", "pointercancel"].forEach(function(type){
+    card.addEventListener(type, function(e){
+      if (!bendReady || e.pointerType !== "touch") return;
+      bendRest();
+    });
+  });
+
   function openModal(choose){
     if (open || animating || !populate(choose)) return;
     open = true; lastTrigger = choose;
+    bendReset(); /* bend arms only once the roll-in has settled */
     modal.hidden = false;
     lockScroll(true);
     document.getElementById("planRight").scrollTop = 0;
@@ -1943,7 +2163,11 @@
         { rotationX: 68, rotationY: -16, y: 130, scale: .8, opacity: 0, transformPerspective: 1400 },
         { rotationX: 0, rotationY: 0, y: 0, scale: 1, opacity: 1,
           duration: .85, ease: "back.out(1.35)",
-          onComplete: function(){ animating = false; gsap.set(card, { clearProps: "transform" }); } });
+          onComplete: function(){
+            animating = false;
+            gsap.set(card, { clearProps: "transform" });
+            bendReady = true; /* rolled in: now it bends toward the cursor */
+          } });
       gsap.fromTo(card.querySelectorAll(".pm-anim"),
         { y: 34, opacity: 0 },
         { y: 0, opacity: 1, duration: .55, ease: "power3.out", stagger: .055, delay: .18,
@@ -1955,11 +2179,14 @@
           gsap.set([card, backdrop], { clearProps: "all" });
           gsap.set(card.querySelectorAll(".pm-anim"), { clearProps: "transform,opacity" });
           animating = false;
+          bendReady = true;
         }
       }, 1150);
     } else if (window.gsap && reduced) {
       gsap.fromTo([backdrop, card], { opacity: 0 }, { opacity: 1, duration: .2, ease: "power1.out",
         clearProps: "opacity" });
+    } else if (!reduced) {
+      bendReady = true; /* no GSAP: card is simply there, bend still works */
     }
     closeBtn.focus();
   }
@@ -1967,10 +2194,17 @@
   function closeModal(after){
     if (!open) { if (after) after(); return; }
     open = false;
+    /* hand the exact bend pose to the roll-out so there is no snap flat */
+    var wasBending = bendReady;
+    var pose = { rx: bCur.rx, ry: bCur.ry, skx: bCur.skx, sky: bCur.sky,
+                 s: bCur.s, ox: bCur.ox, oy: bCur.oy };
+    bendReset();
     function done(){
       modal.hidden = true;
       lockScroll(false);
       animating = false;
+      card.style.transform = "";
+      card.style.transformOrigin = "";
       if (window.gsap) { gsap.killTweensOf([card, backdrop]); gsap.set([card, backdrop], { clearProps: "all" }); }
       if (after) after();
       else if (lastTrigger) lastTrigger.focus();
@@ -1979,9 +2213,19 @@
       animating = true;
       gsap.killTweensOf([card, backdrop]);
       gsap.to(backdrop, { opacity: 0, duration: .35, ease: "power2.in" });
-      gsap.to(card,
-        { rotationX: 54, rotationY: 12, y: 110, scale: .86, opacity: 0,
-          transformPerspective: 1400, duration: .45, ease: "power3.in", onComplete: done });
+      if (wasBending) {
+        gsap.fromTo(card,
+          { rotationX: pose.rx, rotationY: pose.ry, skewX: pose.skx, skewY: pose.sky,
+            scale: pose.s, y: 0, opacity: 1, transformPerspective: 1400,
+            transformOrigin: pose.ox + "% " + pose.oy + "%" },
+          { rotationX: 54, rotationY: 12, skewX: 0, skewY: 0, y: 110, scale: .86, opacity: 0,
+            transformPerspective: 1400, transformOrigin: "50% 100%",
+            duration: .45, ease: "power3.in", onComplete: done });
+      } else {
+        gsap.to(card,
+          { rotationX: 54, rotationY: 12, y: 110, scale: .86, opacity: 0,
+            transformPerspective: 1400, duration: .45, ease: "power3.in", onComplete: done });
+      }
       setTimeout(function(){ if (animating && !open) done(); }, 650);
     } else if (window.gsap && reduced) {
       gsap.to([backdrop, card], { opacity: 0, duration: .18, ease: "power1.in", onComplete: done });
